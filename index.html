@@ -1,0 +1,1435 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0c4a6e" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="حصن اليوم" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230c4a6e'/%3E%3Cpath d='M50 20a24 24 0 1 0 24 24c0-2.1-.3-4.1-.8-6A18 18 0 0 1 56 56a18 18 0 0 1-18-18c0-6.8 3.8-12.7 9.4-15.8A24 24 0 0 0 50 20z' fill='%23fbbf24'/%3E%3C/svg%3E" />
+  <title>حصن المسلم اليومي — الأذكار والصلاة والقرآن</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Cairo', 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .tab-btn.active {
+      background-color: #0c4a6e;
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <!-- Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-4xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <div class="w-10 h-10 rounded-xl bg-sky-900 text-amber-300 flex items-center justify-center shadow-sm">
+          <i data-lucide="moon-star" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-extrabold text-slate-900 leading-tight">سَكِينَة — حصن اليوم ونظام البيت الذكي</h1>
+          <p class="text-xs text-slate-500">استيقاظ 8:00 ص • مواقيت الصلاة • نوم 10:30 م</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="popLifeTipBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 font-bold text-xs sm:text-sm transition">
+          <i data-lucide="sparkles" class="w-4 h-4"></i>
+          <span>نصيحة حياة</span>
+        </button>
+        <button id="testNotifHeaderBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs sm:text-sm shadow-sm transition">
+          <i data-lucide="bell-ring" class="w-4 h-4"></i>
+          <span>تجربة إشعار</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Desktop Tabs -->
+    <nav class="max-w-4xl mx-auto px-4 pb-2.5 hidden sm:flex items-center gap-1.5 overflow-x-auto">
+      <button type="button" data-tab="schedule" class="tab-btn active px-3.5 py-1.5 rounded-lg text-sm font-semibold whitespace-nowrap transition flex items-center gap-1.5">
+        <i data-lucide="clock" class="w-4 h-4"></i>
+        <span>جدول اليوم والصلوات</span>
+      </button>
+      <button type="button" data-tab="morning" class="tab-btn px-3.5 py-1.5 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-100 whitespace-nowrap transition flex items-center gap-1.5">
+        <i data-lucide="sun" class="w-4 h-4"></i>
+        <span>الورد الصباحي الواقي</span>
+      </button>
+      <button type="button" data-tab="evening" class="tab-btn px-3.5 py-1.5 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-100 whitespace-nowrap transition flex items-center gap-1.5">
+        <i data-lucide="book-open" class="w-4 h-4"></i>
+        <span>الورد المسائي والنوم</span>
+      </button>
+      <button type="button" data-tab="home" class="tab-btn px-3.5 py-1.5 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-100 whitespace-nowrap transition flex items-center gap-1.5">
+        <i data-lucide="home" class="w-4 h-4"></i>
+        <span>نظام البيت</span>
+      </button>
+      <button type="button" data-tab="usage" class="tab-btn px-3.5 py-1.5 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-100 whitespace-nowrap transition flex items-center gap-1.5">
+        <i data-lucide="smartphone" class="w-4 h-4"></i>
+        <span>تقصي الهاتف</span>
+      </button>
+      <button type="button" data-tab="settings" class="tab-btn px-3.5 py-1.5 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-100 whitespace-nowrap transition flex items-center gap-1.5">
+        <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+        <span>الإشعارات والمواقيت</span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-4xl w-full mx-auto px-4 py-5 pb-24 sm:pb-6 flex-1 space-y-5">
+
+    <!-- Next Reminder Live Card (Always visible at top) -->
+    <div class="bg-gradient-to-l from-sky-950 via-slate-900 to-sky-950 text-white rounded-2xl p-5 shadow-md space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <span class="inline-block text-[11px] font-bold text-amber-300 bg-amber-400/15 px-2.5 py-0.5 rounded-full">التنبيه القادم</span>
+          <h2 id="nextEventTitle" class="text-lg sm:text-xl font-extrabold mt-1">جاري الحساب...</h2>
+        </div>
+        <div class="text-left bg-white/10 rounded-xl px-4 py-2">
+          <div class="text-[11px] text-sky-200">المتبقي</div>
+          <div id="nextEventCountdown" class="text-2xl font-extrabold tracking-wider text-amber-300" dir="ltr">--:--:--</div>
+        </div>
+      </div>
+      <p id="nextEventSnippet" class="text-xs sm:text-sm text-sky-100 leading-relaxed border-t border-white/15 pt-2.5"></p>
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-sky-200 pt-1">
+        <span id="todayProgressSummary">إنجاز اليوم: 0%</span>
+        <span id="todayDateText"></span>
+      </div>
+    </div>
+
+    <!-- Live No-Phone Counter Card -->
+    <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+          <i data-lucide="shield-check" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <div class="text-xs font-bold text-slate-500">مدة الابتعاد عن الهاتف الآن</div>
+          <div class="flex items-baseline gap-2.5">
+            <span id="noPhoneTimerDisplay" class="text-2xl font-extrabold text-emerald-700 tracking-wider" dir="ltr">00:00:00</span>
+            <span id="noPhoneBestDisplay" class="text-xs text-slate-500">أطول مدة: 0 د</span>
+          </div>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="toggleNoPhoneBtn" type="button" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">بدأت الابتعاد</button>
+        <button id="resetNoPhoneBtn" type="button" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">استخدمت الهاتف (تصفير)</button>
+      </div>
+    </div>
+
+    <!-- TAB 1: SCHEDULE & PRAYERS -->
+    <section id="tab-schedule" class="tab-panel space-y-4">
+      <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="font-extrabold text-slate-900 text-base">محطات اليوم الإيمانية (من 8:00 ص إلى 10:30 م)</h2>
+            <p class="text-xs text-slate-500">مواقيت القاهرة مضبوطة تلقائياً ويمكنك تعديلها من تبويب الإشعارات والمواقيت</p>
+          </div>
+          <button id="resetTodayBtn" type="button" class="text-xs text-slate-500 hover:text-slate-800 underline">تصفير لليوم الجديد</button>
+        </div>
+
+        <div id="dailyTimelineList" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: MORNING PROTECTION WIRD -->
+    <section id="tab-morning" class="tab-panel hidden space-y-4">
+      <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center">
+              <i data-lucide="shield" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h2 class="font-extrabold text-slate-900 text-base">الورد الصباحي الواقي من الشيطان (8:00 ص)</h2>
+              <p class="text-xs text-slate-500">حصنك اليومي فور الاستيقاظ — اضغط على كل ذكر بعد قراءته</p>
+            </div>
+          </div>
+          <span id="morningProgressText" class="text-xs font-bold text-amber-800 bg-amber-50 px-2.5 py-1 rounded-lg">0 / 5</span>
+        </div>
+
+        <div id="morningWirdList" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: EVENING QURAN & SLEEP -->
+    <section id="tab-evening" class="tab-panel hidden space-y-4">
+      <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-sky-100 text-sky-800 flex items-center justify-center">
+              <i data-lucide="book-open" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h2 class="font-extrabold text-slate-900 text-base">ورد القرآن المسائي وأذكار النوم (10:00 م)</h2>
+              <p class="text-xs text-slate-500">تُقرأ قبل موعد النوم الثابت (10:30 م) لتهدئة القلب وحفظ الليل</p>
+            </div>
+          </div>
+          <span id="eveningProgressText" class="text-xs font-bold text-sky-800 bg-sky-50 px-2.5 py-1 rounded-lg">0 / 4</span>
+        </div>
+
+        <div id="eveningWirdList" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3A: SMART HOME LIFESTYLE & GUIDANCE -->
+    <section id="tab-home" class="tab-panel hidden space-y-4">
+      <div class="bg-gradient-to-l from-sky-950 via-slate-900 to-teal-950 text-white rounded-2xl p-5 shadow-sm space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="text-[11px] font-bold bg-amber-400/20 text-amber-300 px-2.5 py-0.5 rounded-full">الموجّه الذكي داخل البيت</span>
+            <span id="smartHomeClock" class="text-xs text-sky-200 font-bold" dir="ltr"></span>
+          </div>
+          <button id="testSmartHomeBtn" type="button" class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold inline-flex items-center gap-1.5 transition">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+            <span>اختبر تنبيه البيت</span>
+          </button>
+        </div>
+
+        <h2 id="smartHomeTitle" class="text-lg font-extrabold text-white"></h2>
+        <p id="smartHomeGuidance" class="text-xs sm:text-sm text-slate-100 leading-relaxed"></p>
+
+        <div class="pt-3 border-t border-white/15 space-y-2">
+          <div class="text-xs font-bold text-sky-200">أين أنت الآن داخل البيت؟ اضغط للحصول على توجيه فوري:</div>
+          <div class="flex flex-wrap gap-2" id="homeZoneButtons">
+            <button type="button" data-zone="bedroom" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold transition">في غرفة النوم</button>
+            <button type="button" data-zone="living" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold transition">في الصالة / وقت فراغ</button>
+            <button type="button" data-zone="desk" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold transition">في ركن التركيز</button>
+            <button type="button" data-zone="entrance" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold transition">واصل البيت للتو</button>
+          </div>
+          <div id="zoneGuidanceBox" class="hidden p-3 rounded-xl bg-white/10 text-xs text-amber-200 leading-relaxed"></div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm space-y-1.5">
+          <div class="font-extrabold text-sm text-indigo-900">1. غرفة النوم (للنوم فقط)</div>
+          <p class="text-xs text-slate-600 leading-relaxed">ممنوع دخول الهاتف أو الأكل. سرير مرتب صباحاً وباب مغلق نهاراً.</p>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm space-y-1.5">
+          <div class="font-extrabold text-sm text-sky-900">2. الصالة (للهاتف والراحة)</div>
+          <p class="text-xs text-slate-600 leading-relaxed">نقطة الشحن الثابتة هنا. أي استخدام للهاتف يكون في مساحة مفتوحة.</p>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm space-y-1.5">
+          <div class="font-extrabold text-sm text-amber-900">3. ركن التركيز (المذاكرة والقراءة)</div>
+          <p class="text-xs text-slate-600 leading-relaxed">طاولة واضحة لمذاكرة الألماني والقراءة بدون هاتف بجانبك.</p>
+        </div>
+      </div>
+
+      <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="font-extrabold text-slate-900 text-base">روتين البيت اليومي (يتجدد تلقائياً كل يوم)</h3>
+            <p class="text-xs text-slate-500">خطوات ثابتة تحافظ على نظافة المكان وهدوء ذهنك</p>
+          </div>
+          <span id="homeProgressText" class="text-xs font-bold text-sky-800 bg-sky-50 px-2.5 py-1 rounded-lg">0 / 5</span>
+        </div>
+
+        <label class="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer text-xs font-bold text-slate-700">
+          <span>تفعيل تنبيهات البيت الذكية (8:05 ص، 4:30 م، 7:00 م، 9:30 م)</span>
+          <input id="homeNotifToggle" type="checkbox" class="w-4 h-4 accent-sky-800 rounded" />
+        </label>
+
+        <div id="homeChecklist" class="space-y-2.5"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3B: PHONE USAGE PER APP TRACKER -->
+    <section id="tab-usage" class="tab-panel hidden space-y-4">
+      <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="font-extrabold text-slate-900 text-base">تقصي مدة استخدام الهاتف لكل تطبيق</h2>
+            <p class="text-xs text-slate-500">أدخل أرقامك من إعدادات الهاتف (Digital Wellbeing / Screen Time) لمراقبة وقتك يومياً</p>
+          </div>
+          <div class="text-left bg-sky-50 border border-sky-200 rounded-xl px-3.5 py-2">
+            <div class="text-[11px] text-sky-700">إجمالي اليوم</div>
+            <div id="totalPhoneUsageText" class="text-base font-extrabold text-sky-950">0 دقيقة</div>
+          </div>
+        </div>
+
+        <div class="relative h-56 w-full">
+          <canvas id="usageChart"></canvas>
+        </div>
+
+        <form id="addAppUsageForm" class="flex flex-wrap gap-2">
+          <input id="newAppNameInput" type="text" placeholder="اسم التطبيق (مثلاً: X، سناب شات...)" class="flex-1 min-w-[160px] px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-sky-700" />
+          <input id="newAppLimitInput" type="number" min="5" max="300" value="30" placeholder="الحد (د)" class="w-24 px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+          <button type="submit" class="px-4 py-2 rounded-xl bg-sky-900 hover:bg-sky-800 text-white text-sm font-bold transition">إضافة تطبيق</button>
+        </form>
+
+        <div id="appUsageList" class="space-y-2.5"></div>
+      </div>
+
+      <!-- Phone-Free Streak Log -->
+      <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="font-extrabold text-slate-900 text-base">سجل فترات الابتعاد عن الهاتف (Free-Time Streaks)</h3>
+            <p class="text-xs text-slate-500">يتم تصفير العداد تلقائياً كل يوم جديد مع حفظ كل فترة ابتعاد أنجزتها</p>
+          </div>
+          <span id="totalNoPhoneTodayText" class="text-xs font-bold text-emerald-800 bg-emerald-50 px-2.5 py-1 rounded-lg">إجمالي اليوم: 0 د</span>
+        </div>
+        <div id="noPhoneLogList" class="space-y-2"></div>
+      </div>
+
+      <!-- Excessive Phone Use Action Plan -->
+      <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-3">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center">
+            <i data-lucide="shield-alert" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="font-extrabold text-slate-900 text-base">خطوات عملية للتعامل مع الاستخدام المفرط للهاتف</h3>
+            <p class="text-xs text-slate-500">إجراءات تقلل جاذبية الهاتف وتكسر التصفح اللاواعي</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+            <div class="font-extrabold text-slate-900">1. وضع التدرج الرمادي (أبيض وأسود)</div>
+            <p class="text-slate-600 leading-relaxed">فعّل وضع Grayscale من إعدادات الوصول؛ غياب الألوان يقلل جاذبية التطبيقات بنسبة كبيرة.</p>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+            <div class="font-extrabold text-slate-900">2. إغلاق الإشعارات غير البشرية</div>
+            <p class="text-slate-600 leading-relaxed">أوقف كل إشعارات التطبيقات والأخبار والفيديوهات، واترك فقط المكالمات والرسائل المباشرة من الأشخاص.</p>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+            <div class="font-extrabold text-slate-900">3. زيادة الاحتكاك (قاعدة الـ 20 ثانية)</div>
+            <p class="text-slate-600 leading-relaxed">أزل تطبيقات الفيديو القصير من الشاشة الرئيسية أو افتحها من المتصفح فقط لتصعّب الوصول التلقائي.</p>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+            <div class="font-extrabold text-slate-900">4. مناطق وأوقات محرّمة على الهاتف</div>
+            <p class="text-slate-600 leading-relaxed">ممنوع الهاتف في السرير، أثناء تناول الطعام، وأول 30 دقيقة بعد الاستيقاظ وقبل النوم.</p>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1 sm:col-span-2">
+            <div class="font-extrabold text-slate-900">5. قاعدة النية الواضحة قبل الفتح</div>
+            <p class="text-slate-600 leading-relaxed">قبل لمس الهاتف اسأل نفسك: «ما المهمة المحددة التي أفتح الهاتف لأجلها الآن؟» ثم أغلقه فور انتهائها دون تصفح جانبي.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: NOTIFICATIONS & TIMES SETTINGS -->
+    <section id="tab-settings" class="tab-panel hidden space-y-4">
+      <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="font-extrabold text-slate-900 text-base">إعدادات الإشعارات والمواقيت</h2>
+            <p class="text-xs text-slate-500">تصلك الإشعارات بمقتطف قصير عند كل موعد مع صوت تنبيه لطيف</p>
+          </div>
+          <button id="enableNotifBtn" type="button" class="px-4 py-2 rounded-xl bg-sky-900 hover:bg-sky-800 text-white text-xs font-bold inline-flex items-center gap-1.5 transition">
+            <i data-lucide="bell" class="w-4 h-4"></i>
+            <span id="notifStatusText">تفعيل إشعارات الجهاز</span>
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200">
+          <div class="flex flex-wrap items-center gap-4">
+            <label class="flex items-center gap-2 cursor-pointer text-xs font-bold text-slate-700">
+              <input id="soundToggle" type="checkbox" class="w-4 h-4 accent-sky-800 rounded" />
+              <span>تشغيل صوت تنبيه لطيف عند الإشعار</span>
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer text-xs font-bold text-slate-700">
+              <input id="autoPrayerToggle" type="checkbox" class="w-4 h-4 accent-sky-800 rounded" />
+              <span>تحديث مواقيت القاهرة فلكياً وتلقائياً كل يوم</span>
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer text-xs font-bold text-slate-700">
+              <input id="lifeTipsToggle" type="checkbox" class="w-4 h-4 accent-sky-800 rounded" />
+              <span>عرض نصائح حياة منبثقة تلقائياً</span>
+            </label>
+          </div>
+          <button id="syncPrayerNowBtn" type="button" class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 text-xs font-bold text-slate-700">تحديث مواقيت اليوم الآن</button>
+        </div>
+
+        <div id="timesEditorGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="sm:hidden fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur border-t border-slate-200 z-40 px-1 py-1.5 flex items-center justify-around shadow-lg">
+    <button type="button" data-tab="schedule" class="mobile-tab-btn flex flex-col items-center gap-0.5 px-2 py-1 rounded-xl text-sky-900 font-bold text-[10px]">
+      <i data-lucide="clock" class="w-5 h-5"></i>
+      <span>الجدول</span>
+    </button>
+    <button type="button" data-tab="morning" class="mobile-tab-btn flex flex-col items-center gap-0.5 px-2 py-1 rounded-xl text-slate-500 font-semibold text-[10px]">
+      <i data-lucide="sun" class="w-5 h-5"></i>
+      <span>ورد الصباح</span>
+    </button>
+    <button type="button" data-tab="evening" class="mobile-tab-btn flex flex-col items-center gap-0.5 px-2 py-1 rounded-xl text-slate-500 font-semibold text-[10px]">
+      <i data-lucide="book-open" class="w-5 h-5"></i>
+      <span>ورد المساء</span>
+    </button>
+    <button type="button" data-tab="home" class="mobile-tab-btn flex flex-col items-center gap-0.5 px-2 py-1 rounded-xl text-slate-500 font-semibold text-[10px]">
+      <i data-lucide="home" class="w-5 h-5"></i>
+      <span>البيت</span>
+    </button>
+    <button type="button" data-tab="usage" class="mobile-tab-btn flex flex-col items-center gap-0.5 px-2 py-1 rounded-xl text-slate-500 font-semibold text-[10px]">
+      <i data-lucide="smartphone" class="w-5 h-5"></i>
+      <span>الهاتف</span>
+    </button>
+    <button type="button" data-tab="settings" class="mobile-tab-btn flex flex-col items-center gap-0.5 px-2 py-1 rounded-xl text-slate-500 font-semibold text-[10px]">
+      <i data-lucide="sliders-horizontal" class="w-5 h-5"></i>
+      <span>المواقيت</span>
+    </button>
+  </nav>
+
+  <!-- In-App Notification Banner -->
+  <div id="notifBanner" class="fixed top-4 left-1/2 -translate-x-1/2 max-w-md w-[92%] bg-gradient-to-l from-sky-950 via-slate-900 to-sky-950 text-white rounded-2xl p-4 shadow-2xl border border-amber-400/40 hidden z-50">
+    <div class="flex items-start gap-3">
+      <div class="w-10 h-10 rounded-xl bg-amber-400/20 text-amber-300 flex items-center justify-center shrink-0">
+        <i data-lucide="bell-ring" class="w-5 h-5"></i>
+      </div>
+      <div class="flex-1 min-w-0">
+        <div id="notifBannerTitle" class="font-extrabold text-sm text-amber-300"></div>
+        <p id="notifBannerBody" class="text-xs text-slate-100 mt-1 leading-relaxed"></p>
+      </div>
+      <button id="closeNotifBannerBtn" type="button" class="text-slate-400 hover:text-white text-lg leading-none px-1">×</button>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-4 left-1/2 -translate-x-1/2 bg-slate-900 text-white px-4 py-2.5 rounded-xl text-sm font-semibold shadow-lg hidden z-50"></div>
+
+  <script>
+    const STORAGE_KEY = 'worship_reminder_app_v1';
+
+    const DEFAULT_STATE = {
+      activeDate: null,
+      soundEnabled: true,
+      autoPrayerTimes: true,
+      lifeTipsEnabled: true,
+      noPhoneStartTime: null,
+      bestNoPhoneSeconds: 0,
+      noPhoneLog: [],
+      homeNotifEnabled: true,
+      homeItems: [
+        { id: 'h1', text: 'ترتيب السرير وفتح النافذة للتهوية فور الاستيقاظ (8:00 ص)', done: false },
+        { id: 'h2', text: 'وضع الهاتف في نقطة الشحن الثابتة بالصالة عند العودة للبيت', done: false },
+        { id: 'h3', text: 'تناول الوجبات على طاولة الطعام (ممنوع الأكل أمام الشاشة أو السرير)', done: false },
+        { id: 'h4', text: 'قاعدة الـ 10 دقائق: إرجاع كل غرض لمكانه وترتيب المكتب', done: false },
+        { id: 'h5', text: 'ساعة الإغلاق (9:30 م): تجهيز ملابس وحقيبة الغد قبل النوم 10:30 م', done: false }
+      ],
+      appUsage: [
+        { id: 'app1', name: 'تيك توك / ريلز', minutes: 0, limit: 20 },
+        { id: 'app2', name: 'إنستغرام', minutes: 0, limit: 30 },
+        { id: 'app3', name: 'يوتيوب', minutes: 0, limit: 45 },
+        { id: 'app4', name: 'فيسبوك', minutes: 0, limit: 30 },
+        { id: 'app5', name: 'واتساب', minutes: 0, limit: 45 },
+        { id: 'app6', name: 'المتصفح', minutes: 0, limit: 30 }
+      ],
+      lastFired: {},
+      events: [
+        {
+          id: 'fajr',
+          title: 'صلاة الفجر',
+          time: '05:04',
+          kind: 'prayer',
+          snippet: 'من صلى الفجر في جماعة أو وقتها فهو في ذمة الله وحفظه طوال يومه.',
+          done: false
+        },
+        {
+          id: 'wakeup_wird',
+          title: 'الاستيقاظ والورد الصباحي الواقي من الشيطان',
+          time: '08:00',
+          kind: 'wird',
+          snippet: 'بداية يومك بالذكر وآية الكرسي والمعوذات تقطع وساوس الشيطان وتحصن قلبك حتى المساء.',
+          done: false
+        },
+        {
+          id: 'dhuhr',
+          title: 'صلاة الظهر',
+          time: '11:45',
+          kind: 'prayer',
+          snippet: 'استراحة ربانية في منتصف ضغط العمل تعيد لقلبك السكينة وتجدد نيتك.',
+          done: false
+        },
+        {
+          id: 'asr',
+          title: 'صلاة العصر',
+          time: '14:36',
+          kind: 'prayer',
+          snippet: 'هي الصلاة الوسطى؛ المحافظة عليها تحفظ بركة وقتك وتقوي صبرك بقية اليوم.',
+          done: false
+        },
+        {
+          id: 'maghrib',
+          title: 'صلاة المغرب',
+          time: '16:55',
+          kind: 'prayer',
+          snippet: 'تفتح باب المساء بالطمأنينة وتفصل بين تعب النهار وهدوء الليل.',
+          done: false
+        },
+        {
+          id: 'isha',
+          title: 'صلاة العشاء',
+          time: '18:17',
+          kind: 'prayer',
+          snippet: 'من صلى العشاء في وقتها كانت له كقيام نصف ليلة وأمنٌ لروحه.',
+          done: false
+        },
+        {
+          id: 'evening_quran',
+          title: 'ورد القرآن المسائي وأذكار النوم',
+          time: '22:00',
+          kind: 'quran',
+          snippet: 'آخر آيتين من البقرة وسورة الملك والورد اليومي تكفيك من كل سوء وتختم صحيفتك بالخير.',
+          done: false
+        },
+        {
+          id: 'sleep',
+          title: 'موعد النوم الثابت',
+          time: '22:30',
+          kind: 'sleep',
+          snippet: 'نومك في 10:30 م يريح بدنك ويعينك على الاستيقاظ نشيطاً في 8:00 ص.',
+          done: false
+        }
+      ],
+      morningWird: [
+        {
+          id: 'mw1',
+          title: 'آية الكرسي (مرة واحدة)',
+          text: '﴿اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ...﴾',
+          importance: 'من قرأها حين يصبح أُجير من الشيطان حتى يمسي.',
+          target: 1,
+          count: 0
+        },
+        {
+          id: 'mw2',
+          title: 'المعوذات: الإخلاص والفلق والناس (3 مرات)',
+          text: 'قل هو الله أحد • قل أعوذ برب الفلق • قل أعوذ برب الناس',
+          importance: 'قال ﷺ: «تكفيك من كل شيء» وتحصنك من الوسوسة والحسد.',
+          target: 3,
+          count: 0
+        },
+        {
+          id: 'mw3',
+          title: 'بسم الله الذي لا يضر مع اسمه شيء (3 مرات)',
+          text: 'بسم الله الذي لا يضر مع اسمه شيء في الأرض ولا في السماء وهو السميع العليم.',
+          importance: 'حصن نبوي يمنع عنك الأذى المفاجئ طوال اليوم.',
+          target: 3,
+          count: 0
+        },
+        {
+          id: 'mw4',
+          title: 'لا إله إلا الله وحده لا شريك له (10 مرات أو 100)',
+          text: 'لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير.',
+          importance: 'كانت لك حرزاً من الشيطان يومك كله حتى تمسي.',
+          target: 10,
+          count: 0
+        },
+        {
+          id: 'mw5',
+          title: 'أعوذ بكلمات الله التامات من شر ما خلق (3 مرات)',
+          text: 'أعوذ بكلمات الله التامات من شر ما خلق.',
+          importance: 'وقاية تامة من شرور الخلق ووساوس النفس.',
+          target: 3,
+          count: 0
+        }
+      ],
+      eveningWird: [
+        {
+          id: 'ew1',
+          title: 'آخر آيتين من سورة البقرة',
+          text: '﴿آمَنَ الرَّسُولُ بِمَا أُنزِلَ إِلَيْهِ مِن رَّبِّهِ...﴾ إلى آخر السورة.',
+          importance: 'من قرأهما في ليلة كفتاه من كل شر ووسواس شيطاني.',
+          target: 1,
+          count: 0
+        },
+        {
+          id: 'ew2',
+          title: 'ورد القرآن المسائي (سورة الملك أو صفحة تلاوة)',
+          text: 'تلاوة هادئة قبل النوم ولو صفحة واحدة بتدبر.',
+          importance: 'سورة الملك تشفع لصاحبها والقرآن يملأ القلب سكينة قبل النوم.',
+          target: 1,
+          count: 0
+        },
+        {
+          id: 'ew3',
+          title: 'المعوذات مع المسح على الجسد (3 مرات)',
+          text: 'قراءة الإخلاص والفلق والناس في الكفين ومسح الرأس والجسد.',
+          importance: 'تحفظك أثناء نومك وتطرد الأرق والكوابيس.',
+          target: 3,
+          count: 0
+        },
+        {
+          id: 'ew4',
+          title: 'دعاء النوم والتسبيح (33، 33، 34)',
+          text: 'باسمك ربي وضعت جنبي وبك أرفعه... سبحان الله (33) والحمد لله (33) والله أكبر (34).',
+          importance: 'يمنحك قوة ونشاطاً في يومك التالي خيرٌ من خادم.',
+          target: 1,
+          count: 0
+        }
+      ]
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        const parsed = JSON.parse(raw);
+        return { ...JSON.parse(JSON.stringify(DEFAULT_STATE)), ...parsed };
+      } catch (e) {
+        return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    let state = loadState();
+    let toastTimer = null;
+    let bannerTimer = null;
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
+    }
+
+    function getTodayStr() {
+      return new Date().toISOString().slice(0, 10);
+    }
+
+    // Astronomical Prayer Times for Cairo, Egypt (Egyptian General Authority of Survey: Fajr 19.5°, Isha 17.5°)
+    function computeCairoPrayerTimes(date = new Date()) {
+      const lat = 30.0444;
+      const lng = 31.2357;
+      let tz = 2;
+      try {
+        const parts = new Intl.DateTimeFormat('en-US', { timeZone: 'Africa/Cairo', timeZoneName: 'shortOffset' }).formatToParts(date);
+        const tzPart = parts.find(p => p.type === 'timeZoneName');
+        const mTz = tzPart && tzPart.value.match(/GMT([+-]\d+)/);
+        if (mTz) tz = parseInt(mTz[1], 10);
+      } catch (e) {
+        tz = 2;
+      }
+      const rad = (d) => d * Math.PI / 180;
+      const deg = (r) => r * 180 / Math.PI;
+      const fixAngle = (a) => a - 360 * Math.floor(a / 360);
+      const fixHour = (h) => h - 24 * Math.floor(h / 24);
+
+      let y = date.getFullYear();
+      let m = date.getMonth() + 1;
+      const d = date.getDate();
+      if (m <= 2) { y -= 1; m += 12; }
+      const A = Math.floor(y / 100);
+      const B = 2 - A + Math.floor(A / 4);
+      const jd = Math.floor(365.25 * (y + 4716)) + Math.floor(30.6001 * (m + 1)) + d + B - 1524.5;
+
+      const D = jd - 2451545.0;
+      const g = fixAngle(357.529 + 0.98560028 * D);
+      const q = fixAngle(280.459 + 0.98564736 * D);
+      const L = fixAngle(q + 1.915 * Math.sin(rad(g)) + 0.020 * Math.sin(rad(2 * g)));
+      const e = 23.439 - 0.00000036 * D;
+      const RA = deg(Math.atan2(Math.cos(rad(e)) * Math.sin(rad(L)), Math.cos(rad(L)))) / 15;
+      const decl = deg(Math.asin(Math.sin(rad(e)) * Math.sin(rad(L))));
+      const EqT = q / 15 - fixHour(RA);
+
+      const dhuhr = 12 + tz - lng / 15 - EqT;
+
+      function sunAngleTime(angle) {
+        const num = -Math.sin(rad(angle)) - Math.sin(rad(lat)) * Math.sin(rad(decl));
+        const den = Math.cos(rad(lat)) * Math.cos(rad(decl));
+        const val = Math.max(-1, Math.min(1, num / den));
+        return deg(Math.acos(val)) / 15;
+      }
+
+      const fajr = dhuhr - sunAngleTime(19.5);
+      const maghrib = dhuhr + sunAngleTime(0.833);
+      const isha = dhuhr + sunAngleTime(17.5);
+
+      // Asr (Shafi'i / Egyptian standard: shadow = 1 + tan(|lat - decl|))
+      const asrAngle = -deg(Math.atan(1 / (1 + Math.tan(rad(Math.abs(lat - decl))))));
+      const asr = dhuhr + sunAngleTime(asrAngle);
+
+      function toHHMM(hours) {
+        const hFix = fixHour(hours + 0.5 / 60);
+        const hh = Math.floor(hFix);
+        const mm = Math.floor((hFix - hh) * 60);
+        return `${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}`;
+      }
+
+      return {
+        fajr: toHHMM(fajr),
+        dhuhr: toHHMM(dhuhr),
+        asr: toHHMM(asr),
+        maghrib: toHHMM(maghrib),
+        isha: toHHMM(isha)
+      };
+    }
+
+    function applyCairoPrayerTimes(notifyUser = false) {
+      if (state.autoPrayerTimes === false) return;
+      const times = computeCairoPrayerTimes(new Date());
+      ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'].forEach(id => {
+        const ev = state.events.find(x => x.id === id);
+        if (ev && times[id]) ev.time = times[id];
+      });
+      saveState();
+      if (notifyUser) {
+        fireReminder(
+          'تم تحديث مواقيت الصلاة اليوم (القاهرة)',
+          `الفجر ${formatTime12(times.fajr)} • الظهر ${formatTime12(times.dhuhr)} • العصر ${formatTime12(times.asr)} • المغرب ${formatTime12(times.maghrib)} • العشاء ${formatTime12(times.isha)}`
+        );
+      }
+    }
+
+    function formatDuration(totalSecs) {
+      const h = Math.floor(totalSecs / 3600);
+      const m = Math.floor((totalSecs % 3600) / 60);
+      const s = totalSecs % 60;
+      return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function updateNoPhoneCounter() {
+      const display = document.getElementById('noPhoneTimerDisplay');
+      const bestEl = document.getElementById('noPhoneBestDisplay');
+      const toggleBtn = document.getElementById('toggleNoPhoneBtn');
+      if (!display || !bestEl || !toggleBtn) return;
+
+      let currentSecs = 0;
+      if (state.noPhoneStartTime) {
+        currentSecs = Math.max(0, Math.floor((Date.now() - state.noPhoneStartTime) / 1000));
+        if (currentSecs > (state.bestNoPhoneSeconds || 0)) {
+          state.bestNoPhoneSeconds = currentSecs;
+          saveState();
+        }
+        toggleBtn.textContent = 'متصل بدون هاتف ✓';
+        toggleBtn.className = 'px-3.5 py-2 rounded-xl bg-emerald-100 text-emerald-800 text-xs font-bold transition';
+      } else {
+        toggleBtn.textContent = 'بدأت الابتعاد';
+        toggleBtn.className = 'px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition';
+      }
+
+      display.textContent = formatDuration(currentSecs);
+      const bestMins = Math.floor((state.bestNoPhoneSeconds || 0) / 60);
+      bestEl.textContent = `أطول مدة: ${bestMins} دقيقة`;
+    }
+
+    function recordNoPhoneSession(reasonLabel) {
+      if (!state.noPhoneStartTime) return;
+      const secs = Math.max(0, Math.floor((Date.now() - state.noPhoneStartTime) / 1000));
+      if (secs > (state.bestNoPhoneSeconds || 0)) state.bestNoPhoneSeconds = secs;
+      if (secs >= 60) {
+        if (!state.noPhoneLog) state.noPhoneLog = [];
+        const mins = Math.floor(secs / 60);
+        const h = Math.floor(mins / 60);
+        const m = mins % 60;
+        const durText = h > 0 ? `${h} ساعة و ${m} دقيقة` : `${mins} دقيقة`;
+        state.noPhoneLog.unshift({
+          id: Date.now().toString(),
+          date: state.activeDate || getTodayStr(),
+          durationText: durText,
+          seconds: secs,
+          label: reasonLabel || 'فترة ابتعاد عن الهاتف'
+        });
+        if (state.noPhoneLog.length > 30) state.noPhoneLog = state.noPhoneLog.slice(0, 30);
+      }
+      state.noPhoneStartTime = null;
+    }
+
+    function renderNoPhoneLog() {
+      const list = document.getElementById('noPhoneLogList');
+      const totalEl = document.getElementById('totalNoPhoneTodayText');
+      if (!list || !totalEl) return;
+      const logs = state.noPhoneLog || [];
+      const today = getTodayStr();
+      const todaySecs = logs.filter(l => l.date === today).reduce((acc, l) => acc + (l.seconds || 0), 0);
+      const tMins = Math.floor(todaySecs / 60);
+      totalEl.textContent = `إجمالي اليوم: ${tMins} دقيقة`;
+
+      if (logs.length === 0) {
+        list.innerHTML = '<p class="text-xs text-slate-500 text-center py-3">لم تُسجَّل فترات بعد. اضغط «بدأت الابتعاد» لبدء أول فترة.</p>';
+        return;
+      }
+      list.innerHTML = '';
+      logs.slice(0, 10).forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'p-3 rounded-xl bg-emerald-50/70 border border-emerald-200 flex items-center justify-between gap-2 text-xs';
+        div.innerHTML = `
+          <div>
+            <span class="font-extrabold text-emerald-900">${item.durationText}</span>
+            <span class="text-emerald-700 mr-2">• ${item.label}</span>
+          </div>
+          <span class="text-[11px] text-emerald-700" dir="ltr">${item.date}</span>
+        `;
+        list.appendChild(div);
+      });
+    }
+
+    function checkRollover() {
+      const today = getTodayStr();
+      const isNewDay = state.activeDate !== null && state.activeDate !== today;
+      if (state.activeDate !== today) {
+        if (isNewDay && state.noPhoneStartTime) {
+          recordNoPhoneSession('حفظ تلقائي مع بداية يوم جديد');
+        }
+        state.activeDate = today;
+        state.lastFired = {};
+        state.events.forEach(ev => ev.done = false);
+        state.morningWird.forEach(w => w.count = 0);
+        state.eveningWird.forEach(w => w.count = 0);
+        if (state.appUsage) state.appUsage.forEach(a => a.minutes = 0);
+        if (state.homeItems) state.homeItems.forEach(h => h.done = false);
+        saveState();
+        applyCairoPrayerTimes(isNewDay);
+      } else {
+        applyCairoPrayerTimes(false);
+      }
+    }
+
+    function formatTime12(hhmm) {
+      const [hStr, mStr] = hhmm.split(':');
+      let h = parseInt(hStr, 10);
+      const suffix = h >= 12 ? 'م' : 'ص';
+      if (h === 0) h = 12;
+      else if (h > 12) h -= 12;
+      return `${h}:${mStr} ${suffix}`;
+    }
+
+    function playChime() {
+      if (!state.soundEnabled) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const now = ctx.currentTime;
+        [523.25, 659.25, 783.99].forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + i * 0.1);
+          gain.gain.setValueAtTime(0.08, now + i * 0.1);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.1 + 0.4);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + i * 0.1);
+          osc.stop(now + i * 0.1 + 0.42);
+        });
+      } catch (e) {}
+    }
+
+    function fireReminder(title, body) {
+      playChime();
+      const banner = document.getElementById('notifBanner');
+      document.getElementById('notifBannerTitle').textContent = title;
+      document.getElementById('notifBannerBody').textContent = body;
+      banner.classList.remove('hidden');
+      clearTimeout(bannerTimer);
+      bannerTimer = setTimeout(() => banner.classList.add('hidden'), 8000);
+
+      try {
+        if ('Notification' in window && Notification.permission === 'granted') {
+          new Notification(title, { body, dir: 'rtl', lang: 'ar' });
+        }
+      } catch (e) {}
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        b.classList.remove('active');
+        b.classList.add('text-slate-600');
+      });
+      const panel = document.getElementById('tab-' + tabName);
+      const btn = document.querySelector(`.tab-btn[data-tab="${tabName}"]`);
+      if (panel) panel.classList.remove('hidden');
+      if (btn) {
+        btn.classList.add('active');
+        btn.classList.remove('text-slate-600');
+      }
+      document.querySelectorAll('.mobile-tab-btn').forEach(mb => {
+        if (mb.dataset.tab === tabName) {
+          mb.classList.add('text-sky-900', 'font-bold');
+          mb.classList.remove('text-slate-500', 'font-semibold');
+        } else {
+          mb.classList.remove('text-sky-900', 'font-bold');
+          mb.classList.add('text-slate-500', 'font-semibold');
+        }
+      });
+    }
+
+    document.querySelectorAll('.tab-btn, .mobile-tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        switchTab(btn.dataset.tab);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    function updateNextEventCard() {
+      const now = new Date();
+      const nowSecs = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
+      const sorted = [...state.events].sort((a, b) => a.time.localeCompare(b.time));
+
+      let nextEv = null;
+      let diffSecs = 0;
+
+      for (const ev of sorted) {
+        const [h, m] = ev.time.split(':').map(Number);
+        const evSecs = h * 3600 + m * 60;
+        if (evSecs > nowSecs) {
+          nextEv = ev;
+          diffSecs = evSecs - nowSecs;
+          break;
+        }
+      }
+
+      if (!nextEv && sorted.length > 0) {
+        nextEv = sorted[0];
+        const [h, m] = nextEv.time.split(':').map(Number);
+        diffSecs = (24 * 3600 - nowSecs) + (h * 3600 + m * 60);
+      }
+
+      if (nextEv) {
+        const hrs = Math.floor(diffSecs / 3600);
+        const mins = Math.floor((diffSecs % 3600) / 60);
+        const secs = diffSecs % 60;
+        document.getElementById('nextEventTitle').textContent = `${nextEv.title} (${formatTime12(nextEv.time)})`;
+        document.getElementById('nextEventCountdown').textContent =
+          `${String(hrs).padStart(2, '0')}:${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+        document.getElementById('nextEventSnippet').textContent = nextEv.snippet;
+      }
+
+      try {
+        document.getElementById('todayDateText').textContent =
+          now.toLocaleDateString('ar-EG', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+      } catch (e) {}
+
+      const doneEvents = state.events.filter(e => e.done).length;
+      const pct = state.events.length > 0 ? Math.round((doneEvents / state.events.length) * 100) : 0;
+      document.getElementById('todayProgressSummary').textContent = `إنجاز محطات اليوم: ${doneEvents} / ${state.events.length} (${pct}%)`;
+    }
+
+    function renderSchedule() {
+      const list = document.getElementById('dailyTimelineList');
+      list.innerHTML = '';
+      const sorted = [...state.events].sort((a, b) => a.time.localeCompare(b.time));
+
+      sorted.forEach(ev => {
+        const kindBadge = ev.kind === 'prayer'
+          ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
+          : ev.kind === 'wird'
+          ? 'bg-amber-50 text-amber-900 border-amber-200'
+          : ev.kind === 'quran'
+          ? 'bg-sky-50 text-sky-900 border-sky-200'
+          : 'bg-indigo-50 text-indigo-900 border-indigo-200';
+
+        const card = document.createElement('div');
+        card.className = `p-3.5 rounded-xl border transition ${ev.done ? 'bg-slate-50 border-slate-200 opacity-75' : 'bg-white border-slate-200 hover:border-sky-400'}`;
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-3">
+            <label class="flex items-start gap-3 cursor-pointer flex-1">
+              <input type="checkbox" ${ev.done ? 'checked' : ''} data-ev-id="${ev.id}" class="mt-1 w-4 h-4 accent-sky-800 rounded" />
+              <div class="space-y-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="font-extrabold text-sm ${ev.done ? 'line-through text-slate-500' : 'text-slate-900'}">${ev.title}</span>
+                  <span class="text-[11px] font-bold px-2 py-0.5 rounded-md border ${kindBadge}">${formatTime12(ev.time)}</span>
+                </div>
+                <p class="text-xs text-slate-600 leading-relaxed">${ev.snippet}</p>
+              </div>
+            </label>
+            <button type="button" data-test-ev="${ev.id}" class="shrink-0 text-[11px] font-bold px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700">إشعار</button>
+          </div>
+        `;
+        list.appendChild(card);
+      });
+    }
+
+    document.getElementById('dailyTimelineList').addEventListener('change', (e) => {
+      const id = e.target.dataset.evId;
+      if (!id) return;
+      const ev = state.events.find(x => x.id === id);
+      if (ev) {
+        ev.done = e.target.checked;
+        saveState();
+        renderSchedule();
+      renderSmartHome();
+        updateNextEventCard();
+      updateNoPhoneCounter();
+      }
+    });
+
+    document.getElementById('dailyTimelineList').addEventListener('click', (e) => {
+      const id = e.target.dataset.testEv;
+      if (!id) return;
+      const ev = state.events.find(x => x.id === id);
+      if (ev) fireReminder(`${ev.title} (${formatTime12(ev.time)})`, ev.snippet);
+    });
+
+    function renderWirdList(items, containerId, progressId, keyPrefix) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = '';
+      let completed = 0;
+
+      items.forEach(item => {
+        const isDone = item.count >= item.target;
+        if (isDone) completed++;
+        const card = document.createElement('div');
+        card.className = `p-4 rounded-xl border transition space-y-2 ${isDone ? 'bg-emerald-50/70 border-emerald-200' : 'bg-slate-50 border-slate-200'}`;
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <h3 class="font-extrabold text-sm ${isDone ? 'text-emerald-900' : 'text-slate-900'}">${item.title}</h3>
+              <p class="text-xs text-slate-700 mt-1 font-semibold">${item.text}</p>
+            </div>
+            <button type="button" data-wird-prefix="${keyPrefix}" data-wird-id="${item.id}" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-extrabold transition ${isDone ? 'bg-emerald-600 text-white' : 'bg-sky-900 hover:bg-sky-800 text-white'}">
+              ${isDone ? 'تم ✓' : `${item.count} / ${item.target}`}
+            </button>
+          </div>
+          <div class="text-xs text-sky-900 bg-sky-50 border border-sky-100 rounded-lg px-3 py-1.5">
+            <strong>الأهمية:</strong> ${item.importance}
+          </div>
+        `;
+        container.appendChild(card);
+      });
+
+      document.getElementById(progressId).textContent = `${completed} / ${items.length}`;
+    }
+
+    function handleWirdClick(e) {
+      const btn = e.target.closest('[data-wird-id]');
+      if (!btn) return;
+      const prefix = btn.dataset.wirdPrefix;
+      const id = btn.dataset.wirdId;
+      const list = prefix === 'morning' ? state.morningWird : state.eveningWird;
+      const item = list.find(x => x.id === id);
+      if (!item) return;
+
+      if (item.count < item.target) item.count += 1;
+      else item.count = 0;
+
+      saveState();
+      renderAll();
+      if (list.every(x => x.count >= x.target)) {
+        showToast(prefix === 'morning' ? 'أحسنت! أتممت الورد الصباحي الواقي بالكامل' : 'تقبل الله! أتممت ورد المساء والنوم');
+      }
+    }
+
+    document.getElementById('morningWirdList').addEventListener('click', handleWirdClick);
+    document.getElementById('eveningWirdList').addEventListener('click', handleWirdClick);
+
+    function renderSettings() {
+      document.getElementById('soundToggle').checked = state.soundEnabled !== false;
+      document.getElementById('autoPrayerToggle').checked = state.autoPrayerTimes !== false;
+      document.getElementById('lifeTipsToggle').checked = state.lifeTipsEnabled !== false;
+      const grid = document.getElementById('timesEditorGrid');
+      grid.innerHTML = '';
+
+      state.events.forEach(ev => {
+        const div = document.createElement('div');
+        div.className = 'p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-3';
+        div.innerHTML = `
+          <span class="text-xs font-bold text-slate-800">${ev.title}</span>
+          <input type="time" value="${ev.time}" data-time-id="${ev.id}" class="px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs font-bold bg-white" />
+        `;
+        grid.appendChild(div);
+      });
+
+      const statusEl = document.getElementById('notifStatusText');
+      if (!('Notification' in window)) statusEl.textContent = 'التنبيهات الداخلية مفعلة';
+      else if (Notification.permission === 'granted') statusEl.textContent = 'إشعارات الجهاز مفعلة ✓';
+      else if (Notification.permission === 'denied') statusEl.textContent = 'الإشعارات محظورة بالمتصفح';
+      else statusEl.textContent = 'تفعيل إشعارات الجهاز';
+    }
+
+    document.getElementById('timesEditorGrid').addEventListener('change', (e) => {
+      const id = e.target.dataset.timeId;
+      if (!id) return;
+      const ev = state.events.find(x => x.id === id);
+      if (ev && e.target.value) {
+        ev.time = e.target.value;
+        saveState();
+        renderSchedule();
+        updateNextEventCard();
+        showToast('تم تحديث الموعد');
+      }
+    });
+
+    document.getElementById('soundToggle').addEventListener('change', (e) => {
+      state.soundEnabled = e.target.checked;
+      saveState();
+    });
+
+    document.getElementById('autoPrayerToggle').addEventListener('change', (e) => {
+      state.autoPrayerTimes = e.target.checked;
+      saveState();
+      if (state.autoPrayerTimes) {
+        applyCairoPrayerTimes(true);
+        renderSchedule();
+        renderSettings();
+        updateNextEventCard();
+      }
+    });
+
+    document.getElementById('syncPrayerNowBtn').addEventListener('click', () => {
+      state.autoPrayerTimes = true;
+      applyCairoPrayerTimes(true);
+      renderSchedule();
+      renderSettings();
+      updateNextEventCard();
+    });
+
+    document.getElementById('toggleNoPhoneBtn').addEventListener('click', () => {
+      if (!state.noPhoneStartTime) {
+        state.noPhoneStartTime = Date.now();
+        saveState();
+        updateNoPhoneCounter();
+        showToast('بدأ عداد الابتعاد عن الهاتف — أحسنت!');
+      }
+    });
+
+    document.getElementById('resetNoPhoneBtn').addEventListener('click', () => {
+      recordNoPhoneSession('فترة ابتعاد مسجلة');
+      saveState();
+      updateNoPhoneCounter();
+      renderNoPhoneLog();
+      showToast('تم حفظ فترة الابتعاد وتصفير العداد');
+    });
+
+    document.getElementById('enableNotifBtn').addEventListener('click', () => {
+      if (!('Notification' in window)) {
+        fireReminder('التنبيهات الداخلية مفعلة', 'ستصلك الإشعارات مع المقتطفات القصيرة مباشرة داخل التطبيق.');
+        return;
+      }
+      try {
+        Notification.requestPermission().then(() => {
+          renderSettings();
+      renderUsage();
+      renderNoPhoneLog();
+          fireReminder('تم ضبط الإشعارات!', 'ستصلك تنبيهات الأذكار والصلاة وورد القرآن في مواعيدها.');
+        });
+      } catch (e) {
+        fireReminder('التنبيهات الداخلية مفعلة', 'ستصلك الإشعارات مباشرة داخل التطبيق.');
+      }
+    });
+
+    document.getElementById('testNotifHeaderBtn').addEventListener('click', () => {
+      const ev = state.events[Math.floor(Math.random() * state.events.length)];
+      fireReminder(`تذكير: ${ev.title} (${formatTime12(ev.time)})`, ev.snippet);
+    });
+
+    document.getElementById('closeNotifBannerBtn').addEventListener('click', () => {
+      document.getElementById('notifBanner').classList.add('hidden');
+    });
+
+    document.getElementById('resetTodayBtn').addEventListener('click', () => {
+      state.events.forEach(ev => ev.done = false);
+      state.morningWird.forEach(w => w.count = 0);
+      state.eveningWird.forEach(w => w.count = 0);
+      if (state.appUsage) state.appUsage.forEach(a => a.minutes = 0);
+      if (state.homeItems) state.homeItems.forEach(h => h.done = false);
+      state.lastFired = {};
+      saveState();
+      renderAll();
+      showToast('تم تصفير اليوم الجديد');
+    });
+
+    // Live countdown & scheduled notification checker
+    setInterval(() => {
+      checkRollover();
+      updateNextEventCard();
+      updateNoPhoneCounter();
+      const now = new Date();
+      const hhmm = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+      const today = getTodayStr();
+      if (!state.lastFired) state.lastFired = {};
+
+      state.events.forEach(ev => {
+        if (ev.time === hhmm && state.lastFired[ev.id] !== today) {
+          state.lastFired[ev.id] = today;
+          saveState();
+          fireReminder(`حان الآن: ${ev.title}`, ev.snippet);
+        }
+      });
+    }, 1000);
+
+    let usageChartInstance = null;
+
+    function renderUsage() {
+      if (!state.appUsage) state.appUsage = JSON.parse(JSON.stringify(DEFAULT_STATE.appUsage));
+      const list = document.getElementById('appUsageList');
+      list.innerHTML = '';
+
+      let totalMins = 0;
+      const labels = [];
+      const values = [];
+      const colors = [];
+
+      state.appUsage.forEach((app, idx) => {
+        totalMins += app.minutes;
+        const overLimit = app.minutes > app.limit;
+        labels.push(app.name);
+        values.push(app.minutes);
+        colors.push(overLimit ? '#e11d48' : '#0284c7');
+
+        const pct = app.limit > 0 ? Math.min(100, Math.round((app.minutes / app.limit) * 100)) : 0;
+        const row = document.createElement('div');
+        row.className = `p-3.5 rounded-xl border space-y-2 ${overLimit ? 'bg-rose-50 border-rose-200' : 'bg-slate-50 border-slate-200'}`;
+        row.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="font-extrabold text-sm text-slate-900">${app.name}</span>
+              <span class="text-xs mr-2 ${overLimit ? 'text-rose-700 font-bold' : 'text-slate-500'}">
+                ${app.minutes} / ${app.limit} دقيقة ${overLimit ? '• تجاوزت الحد!' : ''}
+              </span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" data-add-mins="15" data-app-idx="${idx}" class="px-2.5 py-1 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 text-xs font-bold">+15 د</button>
+              <input type="number" min="0" max="600" value="${app.minutes}" data-set-mins-idx="${idx}" class="w-16 px-2 py-1 rounded-lg border border-slate-300 text-xs font-bold bg-white text-center" />
+              <button type="button" data-del-app="${idx}" class="text-xs text-slate-400 hover:text-rose-600 px-1.5 py-1">حذف</button>
+            </div>
+          </div>
+          <div class="w-full h-1.5 bg-white rounded-full overflow-hidden">
+            <div class="h-full transition-all duration-300 ${overLimit ? 'bg-rose-600' : 'bg-sky-600'}" style="width: ${pct}%"></div>
+          </div>
+        `;
+        list.appendChild(row);
+      });
+
+      const hrs = Math.floor(totalMins / 60);
+      const rem = totalMins % 60;
+      document.getElementById('totalPhoneUsageText').textContent =
+        hrs > 0 ? `${hrs} س و ${rem} د (${totalMins} د)` : `${totalMins} دقيقة`;
+
+      const canvas = document.getElementById('usageChart');
+      if (canvas && window.Chart) {
+        if (usageChartInstance) usageChartInstance.destroy();
+        usageChartInstance = new Chart(canvas, {
+          type: 'bar',
+          data: {
+            labels,
+            datasets: [{
+              label: 'الاستخدام اليومي (دقيقة)',
+              data: values,
+              backgroundColor: colors,
+              borderRadius: 8,
+              maxBarThickness: 36
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+              y: { beginAtZero: true, ticks: { callback: (v) => v + ' د' } }
+            }
+          }
+        });
+      }
+    }
+
+    document.getElementById('appUsageList').addEventListener('click', (e) => {
+      const addBtn = e.target.closest('[data-add-mins]');
+      if (addBtn) {
+        const idx = Number(addBtn.dataset.appIdx);
+        const add = Number(addBtn.dataset.addMins);
+        const app = state.appUsage[idx];
+        app.minutes += add;
+        saveState();
+        renderUsage();
+
+        return;
+      }
+      const delBtn = e.target.closest('[data-del-app]');
+      if (delBtn) {
+        state.appUsage.splice(Number(delBtn.dataset.delApp), 1);
+        saveState();
+        renderUsage();
+      }
+    });
+
+    document.getElementById('appUsageList').addEventListener('change', (e) => {
+      const idx = e.target.dataset.setMinsIdx;
+      if (idx === undefined) return;
+      const val = Math.max(0, parseInt(e.target.value, 10) || 0);
+      const app = state.appUsage[Number(idx)];
+      app.minutes = val;
+      saveState();
+      renderUsage();
+
+    });
+
+    document.getElementById('addAppUsageForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nameInput = document.getElementById('newAppNameInput');
+      const limitInput = document.getElementById('newAppLimitInput');
+      const name = nameInput.value.trim();
+      const limit = Math.max(5, parseInt(limitInput.value, 10) || 30);
+      if (!name) return;
+      state.appUsage.push({ id: 'app_' + Date.now(), name, minutes: 0, limit });
+      nameInput.value = '';
+      saveState();
+      renderUsage();
+    });
+
+    const HOME_ZONE_GUIDANCE = {
+      bedroom: 'تنبيه: غرفة النوم للنوم فقط! إذا لم يكن هذا وقت نومك (10:30 م)، غادر الغرفة الآن واترك الهاتف في الصالة.',
+      living: 'ممتاز أنك في مكان مفتوح. استثمر الـ 15 دقيقة القادمة في: شرب ماء، ترتيب المكان (10 دقائق)، أو الجلوس مع الأهل بدون تصفح عشوائي.',
+      desk: 'أنت في ركن التركيز: أبعد الهاتف عن يدك، اقرأ أو ذاكر الألماني 30 دقيقة، ثم قُم لتحريك جسمك دقيقتين.',
+      entrance: 'أهلاً بعودتك! ضع الهاتف في نقطة الشحن بالصالة، بدّل ملابسك، خذ دشاً سريعاً، وتناول وجبتك على الطاولة.'
+    };
+
+    function getCurrentSmartHomeAdvice() {
+      const now = new Date();
+      const mins = now.getHours() * 60 + now.getMinutes();
+      if (mins >= 360 && mins < 510) {
+        return { title: 'فترة البداية والصباح (6:00 – 8:30 ص)', body: 'رتّب السرير، افتح النافذة للتهوية 10 دقائق، واقرأ وردك الصباحي في الصالة.' };
+      }
+      if (mins >= 510 && mins < 960) {
+        return { title: 'ساعات العمل (8:30 ص – 4:00 م)', body: 'تأكد من الحفاظ على الصلوات في وقتها وشرب الماء بانتظام.' };
+      }
+      if (mins >= 960 && mins < 1050) {
+        return { title: 'بوابة دخول البيت (4:00 – 5:30 م)', body: 'ضع الهاتف في الشاحن بالصالة فور دخولك، بدّل ملابسك، وتناول الغداء على الطاولة بدون شاشة.' };
+      }
+      if (mins >= 1050 && mins < 1200) {
+        return { title: 'فترة النشاط أو التركيز (5:30 – 8:00 م)', body: 'اجلس في ركن التركيز للمذاكرة أو القراءة 45 دقيقة، أو جهّز أغراضك.' };
+      }
+      if (mins >= 1200 && mins < 1290) {
+        return { title: 'قاعدة الـ 10 دقائق والترتيب (8:00 – 9:30 م)', body: 'خصص 10 دقائق لإرجاع كل شيء لمكانه وتنظيف طاولتك قبل ساعة الإغلاق.' };
+      }
+      if (mins >= 1290 && mins < 1350) {
+        return { title: 'ساعة الإغلاق والاستعداد للنوم (9:30 – 10:30 م)', body: 'خفّف الإضاءة، جهّز ملابس الغد، اقرأ ورد القرآن المسائي، واترك الهاتف بالصالة.' };
+      }
+      return { title: 'وقت النوم الهادئ (10:30 م – 6:00 ص)', body: 'الغرفة للنوم فقط. أطفئ الأنوار، اترك الهاتف خارج الغرفة، ونم بهدوء.' };
+    }
+
+    function renderSmartHome() {
+      const now = new Date();
+      const advice = getCurrentSmartHomeAdvice();
+      document.getElementById('smartHomeClock').textContent =
+        `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+      document.getElementById('smartHomeTitle').textContent = advice.title;
+      document.getElementById('smartHomeGuidance').textContent = advice.body;
+      document.getElementById('homeNotifToggle').checked = state.homeNotifEnabled !== false;
+
+      if (!state.homeItems) state.homeItems = JSON.parse(JSON.stringify(DEFAULT_STATE.homeItems));
+      const list = document.getElementById('homeChecklist');
+      list.innerHTML = '';
+      let done = 0;
+      state.homeItems.forEach((item, idx) => {
+        if (item.done) done++;
+        const row = document.createElement('label');
+        row.className = `flex items-start gap-3 p-3 rounded-xl border cursor-pointer transition ${item.done ? 'bg-emerald-50/70 border-emerald-200' : 'bg-slate-50 border-slate-200 hover:border-sky-400'}`;
+        row.innerHTML = `
+          <input type="checkbox" ${item.done ? 'checked' : ''} data-home-idx="${idx}" class="mt-1 w-4 h-4 accent-sky-800 rounded" />
+          <span class="text-sm ${item.done ? 'line-through text-slate-500' : 'text-slate-800 font-semibold'}">${item.text}</span>
+        `;
+        list.appendChild(row);
+      });
+      document.getElementById('homeProgressText').textContent = `${done} / ${state.homeItems.length}`;
+    }
+
+    document.getElementById('homeZoneButtons').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-zone]');
+      if (!btn) return;
+      const box = document.getElementById('zoneGuidanceBox');
+      box.textContent = HOME_ZONE_GUIDANCE[btn.dataset.zone] || '';
+      box.classList.remove('hidden');
+    });
+
+    document.getElementById('homeChecklist').addEventListener('change', (e) => {
+      const idx = e.target.dataset.homeIdx;
+      if (idx === undefined) return;
+      state.homeItems[Number(idx)].done = e.target.checked;
+      saveState();
+      renderSmartHome();
+      if (state.homeItems.every(h => h.done)) {
+        showToast('رائع! أتممت نظام البيت اليومي بالكامل');
+      }
+    });
+
+    document.getElementById('homeNotifToggle').addEventListener('change', (e) => {
+      state.homeNotifEnabled = e.target.checked;
+      saveState();
+      showToast(e.target.checked ? 'تم تفعيل تنبيهات البيت الذكية' : 'تم إيقاف تنبيهات البيت');
+    });
+
+    document.getElementById('testSmartHomeBtn').addEventListener('click', () => {
+      const advice = getCurrentSmartHomeAdvice();
+      fireReminder(`توجيه البيت الآن: ${advice.title}`, advice.body);
+    });
+
+    // Scheduled Smart Home Alerts
+    setInterval(() => {
+      if (state.homeNotifEnabled === false) return;
+      const now = new Date();
+      const hhmm = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+      if (!state.lastFired) state.lastFired = {};
+
+      const homeAlerts = {
+        '08:05': { key: 'home_morning', title: 'نظام البيت: بداية الصباح', body: 'رتّب سريرك الآن وافتح النافذة للتهوية، ثم اخرج للصالة.' },
+        '16:30': { key: 'home_entry', title: 'بوابة دخول البيت!', body: 'ضع الهاتف في نقطة الشحن بالصالة فور دخولك، وابدأ بالغداء على الطاولة.' },
+        '19:00': { key: 'home_tidy', title: 'قاعدة الـ 10 دقائق ترتيب!', body: 'أرجع الأغراض لمكانها الآن لمدة 10 دقائق لتحافظ على هدوء ذهنك.' },
+        '21:30': { key: 'home_close', title: 'ساعة الإغلاق بدأت (9:30 م)', body: 'جهّز ملابس وحقيبة الغد، خفف الإضاءة، واترك الهاتف بالصالة قبل النوم.' }
+      };
+
+      const item = homeAlerts[hhmm];
+      if (item && !state.lastFired[item.key]) {
+        state.lastFired[item.key] = true;
+        saveState();
+        fireReminder(item.title, item.body);
+      }
+    }, 30000);
+
+    const LIFE_TIPS = [
+      'النظام أهم من الحماس المؤقت؛ ابنِ روتيناً سهلاً تستطيع الاستمرار عليه في أيام تعبك.',
+      'احمِ أول 30 دقيقة بعد الاستيقاظ وآخر 30 دقيقة قبل النوم من الهاتف؛ هما بوصلة يومك كله.',
+      'الجوع والتعب والوحدة أعداء التركيز؛ إذا شعرت بضيق مفاجئ، كُل أو تحرك أو تواصل مع قريب.',
+      'غرفتك للنوم والهدوء فقط، والصالة للجلوس؛ وضوح المكان يرتب الأفكار تلقائياً.',
+      'لا تؤجل صلاتك عن وقتها؛ 5 دقائق من الوقوف بين يدي الله تعيد ترتيب يومك بالكامل.',
+      'قوة الإرادة عضلة تتعب آخر اليوم؛ جهّز بيئتك مسبقاً حتى لا تحتاج للمقاومة وأنت مرهق.',
+      'اقضِ وقتاً حقيقياً مع أهلك أو أصدقائك دون النظر للشاشة؛ العلاقات الحقيقية هي السكينة.',
+      'إذا تعثرت يوماً لا تهدم الأسبوع كله؛ تعلم الدرس، أغلق الثغرة، وأكمل فوراً.',
+      'حافظ على 7.5 ساعات نوم؛ العقل المرهق يبحث عن أسهل مكافأة سريعة.',
+      'اسأل نفسك قبل كل قرار: هل هذا يقربني من الشخص الذي أريد أن أكونه؟'
+    ];
+
+    function popLifeTip() {
+      const tip = LIFE_TIPS[Math.floor(Math.random() * LIFE_TIPS.length)];
+      fireReminder('نصيحة لحياتك اليوم', tip);
+    }
+
+    document.getElementById('popLifeTipBtn').addEventListener('click', popLifeTip);
+    document.getElementById('lifeTipsToggle').addEventListener('change', (e) => {
+      state.lifeTipsEnabled = e.target.checked;
+      saveState();
+    });
+
+    // Gentle auto-popping life tip shortly after opening and periodically
+    setTimeout(() => {
+      if (state.lifeTipsEnabled !== false) popLifeTip();
+    }, 8000);
+    setInterval(() => {
+      if (state.lifeTipsEnabled !== false) popLifeTip();
+    }, 45 * 60 * 1000);
+
+    function renderAll() {
+      checkRollover();
+      renderSchedule();
+      renderWirdList(state.morningWird, 'morningWirdList', 'morningProgressText', 'morning');
+      renderWirdList(state.eveningWird, 'eveningWirdList', 'eveningProgressText', 'evening');
+      renderSettings();
+      updateNextEventCard();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
+```
